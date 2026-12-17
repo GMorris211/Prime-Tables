@@ -6,7 +6,13 @@
         <input type="text" id="number" name="number" placeholder="Enter number..." required><br>
         <input type="submit" value="Enter">
     </form>
-    <div>
-        <pre>{{result}}</pre>
-    </div>
+    <table border="1">
+        {{#table}}
+            <tr>
+                {{#.}}
+                    <td>{{.}}</td>
+                {{/.}}
+            </tr>
+        {{/table}}
+    </table>
 </body>

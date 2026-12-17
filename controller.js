@@ -5,13 +5,19 @@ exports.start = function(req, res) {
 exports.createTable = function(req, res) {
     const x = parseInt(req.body.number); //get input number
     let primes = getPrimes(x); //call function to generate list of prime numbers
-    let result = "" //initialise string to be displayed on page
+    let table = [] //initialise multiplication table
+    table.push(["", ...primes])
+    console.log(primes)
     for(let y=0; y < x; y++){ //for every entry in the prime numbers list
-        result = result + String(primes[y]) + ", " //TEMPORARY - add number to string
+        let row = [primes[y]]
+        for(let z=0; z < x; z++){
+            row.push(primes[y] * primes[z]);
+        }
+        table.push(row);
     }
-    //TO DO - generate multiplication table of numbers on prime list
+    console.log(table)
     res.render("page", {
-        result //render result on webpage
+        table //render table on webpage
     });
 };
 
