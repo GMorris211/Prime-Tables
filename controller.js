@@ -1,24 +1,32 @@
-exports.start = function(req, res) {
-    res.render("page");
+function start(req, res) {
+    res.render("page"); //render initial page before numerical input
 };
 
-exports.createTable = function(req, res) {
-    const x = parseInt(req.body.number); //get input number
-    let primes = getPrimes(x); //call function to generate list of prime numbers
-    let table = [] //initialise multiplication table
-    table.push(["", ...primes])
-    console.log(primes)
-    for(let y=0; y < x; y++){ //for every entry in the prime numbers list
-        let row = [primes[y]]
-        for(let z=0; z < x; z++){
-            row.push(primes[y] * primes[z]);
-        }
-        table.push(row);
+function renderTable(req,res) {
+    const x = Number(req.body.number); //get input number
+    if (!Number.isInteger(x) || x < 1) { //if numerical input is less than 1 or not a whole number
+        return res.render("page", {
+            error: "Please enter a whole number greater than 0." //display error message
+        });
     }
-    console.log(table)
+    let table = createTable(x); //call function to generate table
     res.render("page", {
         table //render table on webpage
     });
+}
+
+function createTable(x) {
+    let primes = getPrimes(x); //call function to generate list of prime numbers
+    let table = [] //initialise multiplication table
+    table.push(["", ...primes]) //add first row of prime numbers to table
+    for(let y=0; y < x; y++){ //for every entry in the prime numbers list
+        let row = [primes[y]] //initialise row with current prime number in first column
+        for(let z=0; z < x; z++){ 
+            row.push(primes[y] * primes[z]); //multipy each prime number on x axis with corresponding prime number on y axis
+        }
+        table.push(row); //add each row to the table
+    }
+    return table; //return completed table
 };
 
 function getPrimes(x){
@@ -42,3 +50,10 @@ function getPrimes(x){
     }
     return primes; //return list of primes up to input number
 }
+
+module.exports = {
+    start,
+    renderTable,
+    getPrimes,
+    createTable
+};

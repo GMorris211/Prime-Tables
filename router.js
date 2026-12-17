@@ -5,4 +5,4 @@ module.exports = router;
 
 
 router.get("/", controller.start);
-router.post("/", controller.createTable);
+router.post("/", controller.renderTable);
